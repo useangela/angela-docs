@@ -50,9 +50,17 @@ fi.processor.record(
 
 :::
 
-## Payments and refunds
+## Payments, refunds and disputes
 
-`type` is `"payment"` or `"refund"`. A refund is recorded as its own event (positive `minor`, `type: "refund"`) — not a negative payment. This keeps the "missing refund" rule precise: a refund that never reached the ledger is a distinct, high-severity incident.
+`type` is `"payment"`, `"refund"`, or `"dispute"`. Money leaving is recorded as its own event with a **positive `minor`** — never as a negative payment. This keeps the "missing" rules precise: a refund that never reached the ledger is a distinct, high-severity incident, not a rounding artifact in a running total.
+
+| `type` | Direction of money | Points at its charge via |
+| --- | --- | --- |
+| `payment` | In | — |
+| `refund` | Out | `parentExternalId` |
+| `dispute` | Out, **if lost** | `parentExternalId` |
+
+A **dispute** is money leaving against a charge — the same shape as a refund, so it reconciles through the same path. The difference is that a dispute has a lifecycle and only its `lost` end state is settled money-out. That, and the recurring containers that make an *un*-charged period detectable, are covered in [disputes & subscriptions](/guide/disputes-and-subscriptions).
 
 If your books distinguish credits and debits, set `direction: "credit" | "debit"` for extra evidence on the incident.
 

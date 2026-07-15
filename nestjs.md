@@ -67,6 +67,21 @@ constructor(@Inject(FIN_INTEGRITY_CLIENT) private readonly fi: FinIntegrityClien
 
 ## Everything from the core
 
-Once injected, `fi` is the full [`FinIntegrityClient`](/node) — `processor.record`, `ledger.record`, `flush`, `shutdown`, `inspect`. For Stripe webhooks, pair it with `instrumentStripe` or a Nest controller that verifies the signature and calls `fi.processor.record(...)`.
+Once injected, `fi` is the full [`FinIntegrityClient`](/node) — `processor.record`, `processor.recordSubscription`, `processor.recordPayout`, `ledger.record`, `flush`, `shutdown`, `inspect`. Disputes and subscriptions are recorded through those same core methods:
+
+```ts
+this.fi.processor.record({
+  type: "dispute",
+  reference: "order_10432",
+  external_id: "dp_123",
+  parentExternalId: "ch_123",      // the charge this dispute acts on
+  amount: { minor: 4999, currency: "usd" },
+  status: "lost",                  // only `lost` is settled money-out
+});
+```
+
+::: info No webhook adapter here
+Unlike [Express](/express), [Django](/django) and [FastAPI](/fastapi), this package ships the module only — there's no Stripe webhook handler, so nothing maps Stripe's dispute/subscription/`invoice.paid` events for you. Pair it with `instrumentStripe` for the money you initiate, and write a Nest controller that verifies the signature and calls `fi.processor.record(...)` / `fi.processor.recordSubscription(...)` for the rest. If you do, tag renewal charges with `subscriptionId` — [it's the one thing that must not be missed](/guide/disputes-and-subscriptions#tag-the-charge).
+:::
 
 Source: [github.com/HatemSaadallah/fin-integrity-nestjs](https://github.com/HatemSaadallah/fin-integrity-nestjs)

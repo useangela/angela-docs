@@ -54,6 +54,7 @@ export default defineConfig({
           { text: "What is fin·integrity?", link: "/guide/getting-started" },
           { text: "Core concepts", link: "/guide/concepts" },
           { text: "The money model", link: "/guide/money-model" },
+          { text: "Disputes & subscriptions", link: "/guide/disputes-and-subscriptions" },
         ],
       },
       {
