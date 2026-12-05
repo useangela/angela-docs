@@ -1,6 +1,6 @@
 # The money model
 
-Money bugs are the ones you can't afford. fin·integrity represents every amount the same way, everywhere, in every SDK.
+Money bugs are the ones you can't afford. Angela represents every amount the same way, everywhere, in every SDK.
 
 ## Minor units, never floats
 
@@ -80,7 +80,7 @@ fi.processor.record({ type: "refund", reference: "order_10432",
   external_id: "re_1", amount: { minor: 500, currency: "usd" } });
 
 // …if the matching ledger refund never gets recorded,
-// fin·integrity raises "missing refund" — overstated income, caught same day.
+// Angela raises "missing refund" — overstated income, caught same day.
 ```
 
 Next up — pick your SDK: [Node](/node) · [Python](/python) and the framework adapters in the sidebar.

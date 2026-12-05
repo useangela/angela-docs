@@ -1,11 +1,11 @@
-# What is fin·integrity?
+# What is Angela?
 
-fin·integrity is **reconciliation-as-you-code**. Instead of exporting nightly CSVs or handing over OAuth access to your payment processor, you drop a small SDK into your backend and emit two kinds of events from the code you already run:
+Angela is **reconciliation-as-you-code**. Instead of exporting nightly CSVs or handing over OAuth access to your payment processor, you drop a small SDK into your backend and emit two kinds of events from the code you already run:
 
 - **Processor events** — what actually moved (a Stripe payment, a refund).
 - **Ledger events** — what your own books recorded.
 
-Both sides carry a shared **`reference`**. fin·integrity matches them continuously and raises an **incident** whenever they disagree: a missing entry, a duplicate, a wrong amount, a currency slip, a missing refund, a lost dispute you never booked, or a subscription period that billed nothing at all.
+Both sides carry a shared **`reference`**. Angela matches them continuously and raises an **incident** whenever they disagree: a missing entry, a duplicate, a wrong amount, a currency slip, a missing refund, a lost dispute you never booked, or a subscription period that billed nothing at all.
 
 ## Why capture from code?
 
@@ -21,16 +21,16 @@ They sit in the gap between your processor and your books until month-end close 
 
 ## Install
 
-Pick your runtime. Every package builds on one of two cores — `@fin-integrity/node` or `fin-integrity` (Python).
+Pick your runtime. Every package builds on one of two cores — `@useangela/node` or `angela` (Python).
 
 ::: code-group
 
 ```bash [Node]
-npm install @fin-integrity/node
+npm install @useangela/node
 ```
 
 ```bash [Python]
-pip install fin-integrity
+pip install angela
 ```
 
 :::
@@ -39,36 +39,36 @@ Framework adapters wrap the core with the idioms of your stack:
 
 | Runtime | Package | Docs |
 | --- | --- | --- |
-| Node.js | `@fin-integrity/node` | [Node](/node) |
-| Express | `@fin-integrity/express` | [Express](/express) |
-| NestJS | `@fin-integrity/nestjs` | [NestJS](/nestjs) |
-| Medusa | `@fin-integrity/medusa` | [Medusa](/medusa) |
-| Python | `fin-integrity` | [Python](/python) |
-| Django | `fin-integrity-django` | [Django](/django) |
-| FastAPI | `fin-integrity-fastapi` | [FastAPI](/fastapi) |
+| Node.js | `@useangela/node` | [Node](/node) |
+| Express | `@useangela/express` | [Express](/express) |
+| NestJS | `@useangela/nestjs` | [NestJS](/nestjs) |
+| Medusa | `@useangela/medusa` | [Medusa](/medusa) |
+| Python | `angela` | [Python](/python) |
+| Django | `angela-django` | [Django](/django) |
+| FastAPI | `angela-fastapi` | [FastAPI](/fastapi) |
 
 ## Your first reconciliation
 
 ### 1. Initialize the client
 
-Create it once at startup and reuse it. The key comes from your fin·integrity dashboard (or the `FIN_INTEGRITY_KEY` environment variable).
+Create it once at startup and reuse it. The key comes from your Angela dashboard (or the `ANGELA_KEY` environment variable).
 
 ::: code-group
 
 ```ts [Node]
-import { init } from "@fin-integrity/node";
+import { init } from "@useangela/node";
 
 export const fi = init({
-  apiKey: process.env.FIN_INTEGRITY_KEY,
+  apiKey: process.env.ANGELA_KEY,
   environment: "production",
 });
 ```
 
 ```python [Python]
-from fin_integrity import init
+from angela import init
 
 fi = init(
-    api_key=os.environ["FIN_INTEGRITY_KEY"],
+    api_key=os.environ["ANGELA_KEY"],
     environment="production",
 )
 ```
@@ -80,7 +80,7 @@ fi = init(
 When money moves, record it. With Stripe you can wrap the client and skip the boilerplate:
 
 ```ts
-import { instrumentStripe } from "@fin-integrity/node";
+import { instrumentStripe } from "@useangela/node";
 const stripe = instrumentStripe(new Stripe(key), fi);
 // payments & refunds now captured automatically
 ```

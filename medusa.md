@@ -1,24 +1,24 @@
 # Medusa
 
-`@fin-integrity/medusa` provides helpers to capture Medusa payments, refunds, disputes and recurring plans on the processor side from a subscriber, using the [Node core](/node).
+`@useangela/medusa` provides helpers to capture Medusa payments, refunds, disputes and recurring plans on the processor side from a subscriber, using the [Node core](/node).
 
 ## Install
 
 ```bash
-npm install @fin-integrity/node @fin-integrity/medusa
+npm install @useangela/node @useangela/medusa
 ```
 
 ## Subscriber
 
-Drop a subscriber in `src/subscribers/` that mirrors captured payments and refunds into fin·integrity. The Medusa `orderId` (or payment-collection id) becomes the reconciliation `reference` — both sides must agree on it.
+Drop a subscriber in `src/subscribers/` that mirrors captured payments and refunds into Angela. The Medusa `orderId` (or payment-collection id) becomes the reconciliation `reference` — both sides must agree on it.
 
 ```ts
-// src/subscribers/fin-integrity.ts
-import { init } from "@fin-integrity/node";
-import { captureMedusaPayment, captureMedusaRefund } from "@fin-integrity/medusa";
+// src/subscribers/angela.ts
+import { init } from "@useangela/node";
+import { captureMedusaPayment, captureMedusaRefund } from "@useangela/medusa";
 import type { SubscriberArgs, SubscriberConfig } from "@medusajs/framework";
 
-const fi = init({ apiKey: process.env.FIN_INTEGRITY_KEY });
+const fi = init({ apiKey: process.env.ANGELA_KEY });
 
 export default async function paymentHandler({ event, container }: SubscriberArgs<{ id: string }>) {
   const paymentService = container.resolve("payment");
@@ -150,4 +150,4 @@ Reconciliation matches subscriptions against charges carrying their id. An untag
 
 These helpers cover the **processor** side. Record your **ledger** writes (from your accounting/ERP integration) with the same `orderId` as the reference, using the [core `fi.ledger.record`](/node#fi-processor-record-input-fi-ledger-record-input).
 
-Source: [github.com/HatemSaadallah/fin-integrity-medusa](https://github.com/HatemSaadallah/fin-integrity-medusa)
+Source: [github.com/useangela/angela-medusa](https://github.com/useangela/angela-medusa)

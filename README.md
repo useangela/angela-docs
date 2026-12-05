@@ -1,6 +1,6 @@
-# fin-integrity-docs
+# angela-docs
 
-Documentation site for the [**fin·integrity**](https://github.com/HatemSaadallah) SDKs — reconciliation-as-you-code. Built with [VitePress](https://vitepress.dev).
+Documentation site for the [**Angela**](https://github.com/HatemSaadallah) SDKs — reconciliation-as-you-code. Built with [VitePress](https://vitepress.dev).
 
 Covers the whole ecosystem: the Node and Python cores plus the Express, NestJS, Medusa, Django, and FastAPI adapters.
 
@@ -23,7 +23,7 @@ npm run preview    # preview the production build
 ```
 .vitepress/
   config.ts          # nav, sidebar, theme config
-  theme/custom.css   # fin·integrity brand tokens
+  theme/custom.css   # Angela brand tokens
 index.md             # home (hero + features)
 guide/               # getting-started, concepts, money-model
 node.md express.md nestjs.md medusa.md

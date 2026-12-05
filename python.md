@@ -1,6 +1,6 @@
 # Python <Badge type="tip" text="core" />
 
-`fin-integrity` is the core Python SDK. The Django and FastAPI adapters build on it.
+`angela` is the core Python SDK. The Django and FastAPI adapters build on it.
 
 - Zero runtime dependencies (stdlib only), Python 3.8+
 - Background flush thread, non-blocking capture
@@ -10,15 +10,15 @@
 ## Install
 
 ```bash
-pip install fin-integrity
+pip install angela
 ```
 
 ## Quickstart
 
 ```python
-from fin_integrity import init
+from angela import init
 
-fi = init(api_key="fi_sk_live_…")   # or set FIN_INTEGRITY_KEY
+fi = init(api_key="ag_sk_live_…")   # or set ANGELA_KEY
 
 # processor side — what actually moved
 fi.processor.record(
@@ -37,11 +37,11 @@ fi.flush()   # send now (short-lived script or request)
 
 ## `init(**config)`
 
-Creates a `FinIntegrityClient`, stores it as the singleton, and returns it. `get_client()` returns the same instance elsewhere.
+Creates a `AngelaClient`, stores it as the singleton, and returns it. `get_client()` returns the same instance elsewhere.
 
 ```python
-from fin_integrity import init, get_client
-init(api_key="fi_sk_live_…")
+from angela import init, get_client
+init(api_key="ag_sk_live_…")
 fi = get_client()
 ```
 
@@ -51,7 +51,7 @@ All keyword arguments:
 
 | Option | Default | Description |
 | --- | --- | --- |
-| `api_key` | `env FIN_INTEGRITY_KEY` | Secret key. |
+| `api_key` | `env ANGELA_KEY` | Secret key. |
 | `endpoint` | hosted default | Ingest base URL. Locally `http://localhost:3005`. |
 | `environment` | — | Tags events with an environment. |
 | `idempotency` | `"deterministic"` | `"deterministic"` (content hash) or `"uuid"`. |
@@ -178,16 +178,16 @@ fi.processor.record_payout(
 `on_error` is the SDK's only channel back to you — it never raises into your money path. Beyond transport failures, it's where **per-event rejections** surface: ingest validates each event and can reject some inside an otherwise-successful batch, delivered as a `RejectedEventsError` with `.rejected` (a list of `{"event_id", "error"}` dicts) and `.batch_size`. See [delivery isn't storage](/guide/concepts#delivery-isn-t-the-same-as-storage).
 
 ```python
-from fin_integrity import init, RejectedEventsError
+from angela import init, RejectedEventsError
 
 def on_error(err):
     if isinstance(err, RejectedEventsError):
-        logger.error("fin-integrity rejected %d/%d events: %s",
+        logger.error("angela rejected %d/%d events: %s",
                      len(err.rejected), err.batch_size, err)
     else:
-        logger.error("fin-integrity: %s", err)
+        logger.error("angela: %s", err)
 
-fi = init(api_key=os.environ["FIN_INTEGRITY_KEY"], on_error=on_error)
+fi = init(api_key=os.environ["ANGELA_KEY"], on_error=on_error)
 ```
 
 ## Lifecycle
@@ -215,4 +215,4 @@ assert events[0]["amount"] == {"minor": "100", "currency": "usd"}
 - [Django](/django) — settings-based init + drop-in webhook view
 - [FastAPI](/fastapi) — lifespan initializer + webhook router
 
-Source: [github.com/HatemSaadallah/fin-integrity-python](https://github.com/HatemSaadallah/fin-integrity-python)
+Source: [github.com/useangela/angela-python](https://github.com/useangela/angela-python)

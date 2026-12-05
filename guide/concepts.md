@@ -1,6 +1,6 @@
 # Core concepts
 
-Everything in fin·integrity is built on a handful of ideas. Understand these and every SDK reads the same.
+Everything in Angela is built on a handful of ideas. Understand these and every SDK reads the same.
 
 ## The two sides
 
@@ -99,25 +99,25 @@ The SDKs read that body for you and surface per-event rejections as a `RejectedE
 
 ```ts [Node]
 const fi = init({
-  apiKey: process.env.FIN_INTEGRITY_KEY,
+  apiKey: process.env.ANGELA_KEY,
   onError: (err) => {
     // RejectedEventsError carries .rejected ({ event_id, error }[]) and .batchSize
-    logger.error({ err }, "fin-integrity");
+    logger.error({ err }, "angela");
   },
 });
 ```
 
 ```python [Python]
-from fin_integrity import init, RejectedEventsError
+from angela import init, RejectedEventsError
 
 def on_error(err):
     if isinstance(err, RejectedEventsError):
         # err.rejected -> [{"event_id": …, "error": …}], err.batch_size -> int
-        logger.error("fin-integrity rejected %d events: %s", len(err.rejected), err)
+        logger.error("angela rejected %d events: %s", len(err.rejected), err)
     else:
-        logger.error("fin-integrity: %s", err)
+        logger.error("angela: %s", err)
 
-fi = init(api_key=os.environ["FIN_INTEGRITY_KEY"], on_error=on_error)
+fi = init(api_key=os.environ["ANGELA_KEY"], on_error=on_error)
 ```
 
 :::
@@ -133,7 +133,7 @@ The SDK is built to sit next to code that moves money, so it **never throws into
 - **bounds** its queue and drops oldest-first if you massively outpace the network, tracking a dropped count;
 - routes every internal error to your `onError` / `on_error` hook instead of raising.
 
-If fin·integrity is unreachable, your checkout still succeeds. Reconciliation catches up when the queue drains.
+If Angela is unreachable, your checkout still succeeds. Reconciliation catches up when the queue drains.
 
 ## Testing
 

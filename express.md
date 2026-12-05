@@ -1,11 +1,11 @@
 # Express
 
-`@fin-integrity/express` adds two things to the [Node core](/node): a drop-in Stripe webhook handler that records processor events, and middleware that drains the queue at the end of each request.
+`@useangela/express` adds two things to the [Node core](/node): a drop-in Stripe webhook handler that records processor events, and middleware that drains the queue at the end of each request.
 
 ## Install
 
 ```bash
-npm install @fin-integrity/node @fin-integrity/express
+npm install @useangela/node @useangela/express
 ```
 
 ## Setup
@@ -13,10 +13,10 @@ npm install @fin-integrity/node @fin-integrity/express
 ```ts
 import express from "express";
 import Stripe from "stripe";
-import { init } from "@fin-integrity/node";
-import { stripeWebhookHandler, flushOnResponse } from "@fin-integrity/express";
+import { init } from "@useangela/node";
+import { stripeWebhookHandler, flushOnResponse } from "@useangela/express";
 
-const fi = init({ apiKey: process.env.FIN_INTEGRITY_KEY });
+const fi = init({ apiKey: process.env.ANGELA_KEY });
 const stripe = new Stripe(process.env.STRIPE_KEY);
 
 const app = express();
@@ -126,4 +126,4 @@ app.post("/checkout", async (req, res) => {
 Set `metadata: { reference }` when you create the Stripe PaymentIntent so the webhook and your ledger write agree on the key.
 :::
 
-Source: [github.com/HatemSaadallah/fin-integrity-express](https://github.com/HatemSaadallah/fin-integrity-express)
+Source: [github.com/useangela/angela-express](https://github.com/useangela/angela-express)

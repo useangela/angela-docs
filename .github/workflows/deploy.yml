@@ -22,7 +22,7 @@ jobs:
       - name: Build
         run: npm run build
         env:
-          DOCS_BASE: /fin-integrity-docs/
+          DOCS_BASE: /angela-docs/
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

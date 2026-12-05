@@ -1,6 +1,6 @@
 # Node <Badge type="tip" text="core" />
 
-`@fin-integrity/node` is the core JavaScript/TypeScript SDK. Every JS framework adapter (Express, NestJS, Medusa) builds on it.
+`@useangela/node` is the core JavaScript/TypeScript SDK. Every JS framework adapter (Express, NestJS, Medusa) builds on it.
 
 - Dual ESM/CJS, first-class TypeScript types
 - Async, batched, non-blocking capture
@@ -10,16 +10,16 @@
 ## Install
 
 ```bash
-npm install @fin-integrity/node
+npm install @useangela/node
 ```
 
 ## Quickstart
 
 ```ts
-import { init, instrumentStripe } from "@fin-integrity/node";
+import { init, instrumentStripe } from "@useangela/node";
 import Stripe from "stripe";
 
-const fi = init({ apiKey: process.env.FIN_INTEGRITY_KEY });
+const fi = init({ apiKey: process.env.ANGELA_KEY });
 
 // processor side — wrap Stripe (payments & refunds captured automatically)
 const stripe = instrumentStripe(new Stripe(process.env.STRIPE_KEY), fi);
@@ -35,11 +35,11 @@ fi.ledger.record({
 
 ## `init(config?)`
 
-Creates a `FinIntegrityClient`, stores it as the singleton, and returns it. Call once at startup. `getClient()` returns the same instance elsewhere.
+Creates a `AngelaClient`, stores it as the singleton, and returns it. Call once at startup. `getClient()` returns the same instance elsewhere.
 
 ```ts
-import { init, getClient } from "@fin-integrity/node";
-init({ apiKey: "fi_sk_live_…" });
+import { init, getClient } from "@useangela/node";
+init({ apiKey: "ag_sk_live_…" });
 // …later, anywhere:
 const fi = getClient();
 ```
@@ -48,7 +48,7 @@ const fi = getClient();
 
 | Option | Type | Default | Description |
 | --- | --- | --- | --- |
-| `apiKey` | `string` | `env FIN_INTEGRITY_KEY` | Secret key (`fi_sk_live_…` / `fi_sk_test_…`). |
+| `apiKey` | `string` | `env ANGELA_KEY` | Secret key (`ag_sk_live_…` / `ag_sk_test_…`). |
 | `endpoint` | `string` | hosted default | Ingest base URL. `/v1/events` is appended. Locally: `http://localhost:3005`. |
 | `environment` | `string` | `NODE_ENV` | Tags events with an environment. |
 | `idempotency` | `"deterministic" \| "uuid"` | `"deterministic"` | Content-hash keys (retry-safe) or unique per call. |
@@ -188,20 +188,20 @@ fi.processor.recordPayout({
 `onError` is the SDK's only channel back to you — it never throws into your money path. Beyond transport failures, it's where **per-event rejections** surface: ingest validates each event and can reject some inside an otherwise-successful batch, delivered as a `RejectedEventsError` with `.rejected` (`{ event_id, error }[]`) and `.batchSize`. See [delivery isn't storage](/guide/concepts#delivery-isn-t-the-same-as-storage).
 
 ```ts
-import { init, RejectedEventsError } from "@fin-integrity/node";
+import { init, RejectedEventsError } from "@useangela/node";
 
 const fi = init({
-  apiKey: process.env.FIN_INTEGRITY_KEY,
+  apiKey: process.env.ANGELA_KEY,
   onError: (err) => {
     if (err instanceof RejectedEventsError) {
       // The batch arrived; these events were not stored. Nearly always a payload
       // the server won't accept, so retrying just sends the same thing again.
       for (const { event_id, error } of err.rejected) {
-        logger.error({ event_id, error }, "fin-integrity rejected an event");
+        logger.error({ event_id, error }, "angela rejected an event");
       }
       return;
     }
-    logger.error({ err }, "fin-integrity");
+    logger.error({ err }, "angela");
   },
 });
 ```
@@ -212,7 +212,7 @@ Wraps a Stripe client so payments and refunds are captured on the processor side
 
 ```ts
 import Stripe from "stripe";
-import { instrumentStripe } from "@fin-integrity/node";
+import { instrumentStripe } from "@useangela/node";
 
 const stripe = instrumentStripe(new Stripe(process.env.STRIPE_KEY), fi);
 
@@ -241,7 +241,7 @@ Call `flush()` in serverless functions before returning; call `shutdown()` on `S
 ## Testing with `dryRun`
 
 ```ts
-import { init } from "@fin-integrity/node";
+import { init } from "@useangela/node";
 
 const fi = init({ dryRun: true });
 fi.ledger.record({
@@ -263,4 +263,4 @@ Using a framework? Reach for the adapter instead of wiring the core by hand:
 - [NestJS](/nestjs) — injectable module
 - [Medusa](/medusa) — subscriber helpers
 
-Source: [github.com/HatemSaadallah/fin-integrity-node](https://github.com/HatemSaadallah/fin-integrity-node)
+Source: [github.com/useangela/angela-node](https://github.com/useangela/angela-node)

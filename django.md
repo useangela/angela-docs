@@ -1,11 +1,11 @@
 # Django
 
-`fin-integrity-django` initializes the [Python core](/python) from your Django settings and gives you a drop-in Stripe webhook view.
+`angela-django` initializes the [Python core](/python) from your Django settings and gives you a drop-in Stripe webhook view.
 
 ## Install
 
 ```bash
-pip install fin-integrity-django
+pip install angela-django
 ```
 
 ## 1. Add the app and configure it
@@ -14,25 +14,25 @@ pip install fin-integrity-django
 # settings.py
 INSTALLED_APPS = [
     # …
-    "fin_integrity_django",
+    "angela_django",
 ]
 
-FIN_INTEGRITY = {
-    "api_key": os.environ["FIN_INTEGRITY_KEY"],
+ANGELA = {
+    "api_key": os.environ["ANGELA_KEY"],
     "environment": "production",
 }
 
 STRIPE_WEBHOOK_SECRET = os.environ["STRIPE_WEBHOOK_SECRET"]
 ```
 
-The app initializes the fin·integrity singleton on startup. It's **fail-open** — a bad config never blocks your app from booting. The `FIN_INTEGRITY` dict accepts the same keys as the core [`init()`](/python#configuration).
+The app initializes the Angela singleton on startup. It's **fail-open** — a bad config never blocks your app from booting. The `ANGELA` dict accepts the same keys as the core [`init()`](/python#configuration).
 
 ## 2. Wire up the webhook
 
 ```python
 # urls.py
 from django.urls import path
-from fin_integrity_django.views import stripe_webhook
+from angela_django.views import stripe_webhook
 
 urlpatterns = [
     path("webhooks/stripe/", stripe_webhook),
@@ -91,7 +91,7 @@ A subscription's actual charge. The view tags it with `subscription_id`, which i
 Wherever you post to your books, record the ledger side with the same reference:
 
 ```python
-from fin_integrity_django import get_client
+from angela_django import get_client
 
 get_client().ledger.record(
     type="payment",
@@ -111,7 +111,7 @@ Set `metadata={"reference": order.reference}` when you create the Stripe Payment
 The webhook view uses the `stripe` package to verify signatures. Install it with the extra:
 
 ```bash
-pip install "fin-integrity-django[stripe]"
+pip install "angela-django[stripe]"
 ```
 
-Source: [github.com/HatemSaadallah/fin-integrity-django](https://github.com/HatemSaadallah/fin-integrity-django)
+Source: [github.com/useangela/angela-django](https://github.com/useangela/angela-django)

@@ -2,7 +2,7 @@
 layout: home
 
 hero:
-  name: "fin·integrity"
+  name: "Angela"
   text: "Reconciliation-as-you-code"
   tagline: Capture your payment-processor events and your ledger writes from your own code. We match both sides continuously and turn every mismatch into an incident — with the evidence attached.
   actions:
@@ -14,7 +14,7 @@ hero:
       link: /guide/concepts
     - theme: alt
       text: View on GitHub
-      link: https://github.com/HatemSaadallah/fin-integrity-node
+      link: https://github.com/useangela/angela-node
 
 features:
   - title: Two-sided by design
@@ -36,15 +36,15 @@ features:
 ::: code-group
 
 ```bash [npm]
-npm install @fin-integrity/node
+npm install @useangela/node
 ```
 
 ```bash [pnpm]
-pnpm add @fin-integrity/node
+pnpm add @useangela/node
 ```
 
 ```bash [pip]
-pip install fin-integrity
+pip install angela
 ```
 
 :::
@@ -52,10 +52,10 @@ pip install fin-integrity
 ## The whole idea in one screen
 
 ```ts
-import { init, instrumentStripe } from "@fin-integrity/node";
+import { init, instrumentStripe } from "@useangela/node";
 import Stripe from "stripe";
 
-const fi = init({ apiKey: process.env.FIN_INTEGRITY_KEY });
+const fi = init({ apiKey: process.env.ANGELA_KEY });
 
 // processor side — wrap your Stripe client (payments & refunds captured automatically)
 const stripe = instrumentStripe(new Stripe(process.env.STRIPE_KEY), fi);
@@ -69,10 +69,10 @@ fi.ledger.record({
 });
 ```
 
-That's it. `order_10432` now has a processor record and a ledger record. If the amounts disagree, a currency is wrong, an entry is missing, or one is booked twice — fin·integrity opens an incident with both records and the exact delta.
+That's it. `order_10432` now has a processor record and a ledger record. If the amounts disagree, a currency is wrong, an entry is missing, or one is booked twice — Angela opens an incident with both records and the exact delta.
 
 <div style="margin-top: 2rem;">
 
-**Next:** [What is fin·integrity? →](/guide/getting-started)
+**Next:** [What is Angela? →](/guide/getting-started)
 
 </div>
